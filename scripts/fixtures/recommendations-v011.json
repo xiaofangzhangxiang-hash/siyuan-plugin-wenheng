@@ -1,0 +1,10 @@
+[
+ {"id":"book","name":"经典书籍","cjk":"Songti SC","latin":"Georgia","size":18,"chars":34,"leading":1.85,"paragraph":0.5,"indent":2,"align":"justify","headingSizes":[32,27,23,21,19,18,17]},
+ {"id":"book-relaxed","name":"宽松阅读","cjk":"Songti SC","latin":"Georgia","size":20,"chars":30,"leading":1.95,"paragraph":0.6,"indent":2,"align":"justify","headingSizes":[34,29,26,23,22,21,20]},
+ {"id":"fangsong","name":"仿宋阅读","cjk":"FangSong_GB2312","latin":"system-ui","size":16,"chars":48,"leading":1.65,"paragraph":0.75,"indent":2,"align":"left","headingSizes":[30,25,22,20,18,16,16]},
+ {"id":"official","name":"公文写作","cjk":"FangSong_GB2312","latin":"Times New Roman","size":21.333333333333332,"chars":28,"leading":1.875,"paragraph":0,"indent":2,"align":"justify","headingSizes":[29.333333333333332,21.333333333333332,21.333333333333332,21.333333333333332,21.333333333333332,19,18]},
+ {"id":"daily","name":"日常笔记","cjk":"PingFang SC","latin":"system-ui","size":16,"chars":46,"leading":1.6,"paragraph":0.5,"indent":0,"align":"left","headingSizes":[32,27,23,21,19,18,17]},
+ {"id":"academic","name":"学术阅读","cjk":"Songti SC","latin":"Times New Roman","size":17,"chars":40,"leading":1.7,"paragraph":0.75,"indent":2,"align":"justify","headingSizes":[32,27,23,21,19,18,17]},
+ {"id":"wide","name":"宽版资料","cjk":"PingFang SC","latin":"system-ui","size":16,"chars":64,"leading":1.6,"paragraph":0.5,"indent":0,"align":"left","headingSizes":[32,27,23,21,19,18,17]},
+ {"id":"large","name":"大字阅读","cjk":"Songti SC","latin":"Georgia","size":24,"chars":28,"leading":1.8,"paragraph":0.5,"indent":2,"align":"justify","headingSizes":[38,34,30,28,26,25,24]}
+]

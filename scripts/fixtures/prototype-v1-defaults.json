@@ -1,0 +1,382 @@
+{
+  "native": {
+    "mode": "native",
+    "name": "原生",
+    "cjk": "PingFang SC",
+    "latin": "system-ui",
+    "size": 16,
+    "weight": 400,
+    "widthMode": "chars",
+    "chars": 48,
+    "pixels": 760,
+    "leading": 1.65,
+    "spacing": 0,
+    "paragraph": 0.75,
+    "indent": 0,
+    "align": "left",
+    "special": "wide",
+    "edited": false,
+    "headings": {
+      "title": {
+        "font": "PingFang SC",
+        "size": 30,
+        "weight": 600,
+        "color": "auto",
+        "before": 0,
+        "after": 24
+      },
+      "h1": {
+        "font": "PingFang SC",
+        "size": 25,
+        "weight": 600,
+        "color": "auto",
+        "before": 32,
+        "after": 14
+      },
+      "h2": {
+        "font": "PingFang SC",
+        "size": 22,
+        "weight": 600,
+        "color": "auto",
+        "before": 32,
+        "after": 14
+      },
+      "h3": {
+        "font": "PingFang SC",
+        "size": 20,
+        "weight": 500,
+        "color": "auto",
+        "before": 32,
+        "after": 14
+      },
+      "h4": {
+        "font": "PingFang SC",
+        "size": 18,
+        "weight": 500,
+        "color": "auto",
+        "before": 32,
+        "after": 14
+      },
+      "h5": {
+        "font": "PingFang SC",
+        "size": 16,
+        "weight": 500,
+        "color": "auto",
+        "before": 32,
+        "after": 14
+      },
+      "h6": {
+        "font": "PingFang SC",
+        "size": 16,
+        "weight": 500,
+        "color": "auto",
+        "before": 32,
+        "after": 14
+      }
+    }
+  },
+  "book": {
+    "mode": "book",
+    "name": "书籍",
+    "cjk": "Songti SC",
+    "latin": "Georgia",
+    "size": 18,
+    "weight": 400,
+    "widthMode": "chars",
+    "chars": 34,
+    "pixels": 612,
+    "leading": 1.85,
+    "spacing": 0,
+    "paragraph": 0.5,
+    "indent": 2,
+    "align": "justify",
+    "special": "wide",
+    "edited": false,
+    "headings": {
+      "title": {
+        "font": "Songti SC",
+        "size": 32,
+        "weight": 600,
+        "color": "auto",
+        "before": 0,
+        "after": 24
+      },
+      "h1": {
+        "font": "Songti SC",
+        "size": 27,
+        "weight": 600,
+        "color": "auto",
+        "before": 32,
+        "after": 14
+      },
+      "h2": {
+        "font": "Songti SC",
+        "size": 23,
+        "weight": 600,
+        "color": "auto",
+        "before": 32,
+        "after": 14
+      },
+      "h3": {
+        "font": "Songti SC",
+        "size": 21,
+        "weight": 500,
+        "color": "auto",
+        "before": 32,
+        "after": 14
+      },
+      "h4": {
+        "font": "Songti SC",
+        "size": 19,
+        "weight": 500,
+        "color": "auto",
+        "before": 32,
+        "after": 14
+      },
+      "h5": {
+        "font": "Songti SC",
+        "size": 18,
+        "weight": 500,
+        "color": "auto",
+        "before": 32,
+        "after": 14
+      },
+      "h6": {
+        "font": "Songti SC",
+        "size": 17,
+        "weight": 500,
+        "color": "auto",
+        "before": 32,
+        "after": 14
+      }
+    }
+  },
+  "official": {
+    "mode": "official",
+    "name": "公文",
+    "cjk": "FangSong_GB2312",
+    "latin": "Times New Roman",
+    "size": 21.333333333333332,
+    "weight": 400,
+    "widthMode": "chars",
+    "chars": 28,
+    "pixels": 597.333,
+    "leading": 1.875,
+    "spacing": 0,
+    "paragraph": 0,
+    "indent": 2,
+    "align": "justify",
+    "special": "wide",
+    "edited": false,
+    "headings": {
+      "title": {
+        "font": "FZXiaoBiaoSong-B05S",
+        "size": 29.333333333333332,
+        "weight": 400,
+        "color": "auto",
+        "before": 0,
+        "after": 24
+      },
+      "h1": {
+        "font": "Heiti SC",
+        "size": 21.333333333333332,
+        "weight": 400,
+        "color": "auto",
+        "before": 32,
+        "after": 14
+      },
+      "h2": {
+        "font": "STKaiti",
+        "size": 21.333333333333332,
+        "weight": 400,
+        "color": "auto",
+        "before": 32,
+        "after": 14
+      },
+      "h3": {
+        "font": "FangSong_GB2312",
+        "size": 21.333333333333332,
+        "weight": 400,
+        "color": "auto",
+        "before": 32,
+        "after": 14
+      },
+      "h4": {
+        "font": "FangSong_GB2312",
+        "size": 21.333333333333332,
+        "weight": 400,
+        "color": "auto",
+        "before": 32,
+        "after": 14
+      },
+      "h5": {
+        "font": "Heiti SC",
+        "size": 19,
+        "weight": 400,
+        "color": "auto",
+        "before": 32,
+        "after": 14
+      },
+      "h6": {
+        "font": "STKaiti",
+        "size": 18,
+        "weight": 400,
+        "color": "auto",
+        "before": 32,
+        "after": 14
+      }
+    }
+  },
+  "daily": {
+    "mode": "daily",
+    "name": "日常",
+    "cjk": "PingFang SC",
+    "latin": "system-ui",
+    "size": 16,
+    "weight": 400,
+    "widthMode": "chars",
+    "chars": 46,
+    "pixels": 736,
+    "leading": 1.6,
+    "spacing": 0,
+    "paragraph": 0.5,
+    "indent": 0,
+    "align": "left",
+    "special": "wide",
+    "edited": false,
+    "headings": {
+      "title": {
+        "font": "PingFang SC",
+        "size": 32,
+        "weight": 600,
+        "color": "auto",
+        "before": 0,
+        "after": 24
+      },
+      "h1": {
+        "font": "PingFang SC",
+        "size": 27,
+        "weight": 600,
+        "color": "auto",
+        "before": 32,
+        "after": 14
+      },
+      "h2": {
+        "font": "PingFang SC",
+        "size": 23,
+        "weight": 600,
+        "color": "auto",
+        "before": 32,
+        "after": 14
+      },
+      "h3": {
+        "font": "PingFang SC",
+        "size": 21,
+        "weight": 500,
+        "color": "auto",
+        "before": 32,
+        "after": 14
+      },
+      "h4": {
+        "font": "PingFang SC",
+        "size": 19,
+        "weight": 500,
+        "color": "auto",
+        "before": 32,
+        "after": 14
+      },
+      "h5": {
+        "font": "PingFang SC",
+        "size": 18,
+        "weight": 500,
+        "color": "auto",
+        "before": 32,
+        "after": 14
+      },
+      "h6": {
+        "font": "PingFang SC",
+        "size": 17,
+        "weight": 500,
+        "color": "auto",
+        "before": 32,
+        "after": 14
+      }
+    }
+  },
+  "academic": {
+    "mode": "academic",
+    "name": "学术",
+    "cjk": "Songti SC",
+    "latin": "Times New Roman",
+    "size": 17,
+    "weight": 400,
+    "widthMode": "chars",
+    "chars": 40,
+    "pixels": 680,
+    "leading": 1.7,
+    "spacing": 0,
+    "paragraph": 0.75,
+    "indent": 2,
+    "align": "justify",
+    "special": "wide",
+    "edited": false,
+    "headings": {
+      "title": {
+        "font": "Songti SC",
+        "size": 32,
+        "weight": 600,
+        "color": "auto",
+        "before": 0,
+        "after": 24
+      },
+      "h1": {
+        "font": "Songti SC",
+        "size": 27,
+        "weight": 600,
+        "color": "auto",
+        "before": 32,
+        "after": 14
+      },
+      "h2": {
+        "font": "Songti SC",
+        "size": 23,
+        "weight": 600,
+        "color": "auto",
+        "before": 32,
+        "after": 14
+      },
+      "h3": {
+        "font": "Songti SC",
+        "size": 21,
+        "weight": 500,
+        "color": "auto",
+        "before": 32,
+        "after": 14
+      },
+      "h4": {
+        "font": "Songti SC",
+        "size": 19,
+        "weight": 500,
+        "color": "auto",
+        "before": 32,
+        "after": 14
+      },
+      "h5": {
+        "font": "Songti SC",
+        "size": 18,
+        "weight": 500,
+        "color": "auto",
+        "before": 32,
+        "after": 14
+      },
+      "h6": {
+        "font": "Songti SC",
+        "size": 17,
+        "weight": 500,
+        "color": "auto",
+        "before": 32,
+        "after": 14
+      }
+    }
+  }
+}

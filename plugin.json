@@ -1,0 +1,39 @@
+{
+  "name": "siyuan-plugin-wenheng",
+  "author": "johnnysevn",
+  "version": "0.1.4",
+  "minAppVersion": "3.8.12",
+  "backends": [
+    "darwin",
+    "windows",
+    "linux"
+  ],
+  "frontends": [
+    "desktop",
+    "browser-desktop",
+    "desktop-window"
+  ],
+  "displayName": {
+    "default": "文衡",
+    "zh-CN": "文衡"
+  },
+  "description": {
+    "default": "提高思源文档的文字可读性，支持按照个人阅读习惯快速调整排版。内置多种常用版式，也可自定义字体、字号、行距、段距及标题样式。",
+    "zh-CN": "提高思源文档的文字可读性，支持按照个人阅读习惯快速调整排版。内置多种常用版式，也可自定义字体、字号、行距、段距及标题样式。"
+  },
+  "readme": {
+    "default": "README.md",
+    "zh-CN": "README.md"
+  },
+  "keywords": [
+    "排版",
+    "阅读",
+    "字体",
+    "字号",
+    "行距",
+    "公文"
+  ],
+  "url": "https://github.com/xiaofangzhangxiang-hash/siyuan-plugin-wenheng",
+  "icon": "icon.png",
+  "preview": "preview.png"
+}

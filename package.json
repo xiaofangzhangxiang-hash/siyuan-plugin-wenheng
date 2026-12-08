@@ -1,0 +1,20 @@
+{
+  "name": "siyuan-plugin-wenheng",
+  "version": "0.1.4",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "node --experimental-transform-types --test tests/*.test.ts",
+    "build": "node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "26.4.0",
+    "esbuild": "0.28.2",
+    "fflate": "0.8.3",
+    "linkedom": "0.18.15",
+    "siyuan": "1.2.9",
+    "typescript": "6.0.3"
+  }
+}

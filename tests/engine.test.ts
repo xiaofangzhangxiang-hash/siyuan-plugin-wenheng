@@ -1,0 +1,34 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {parseHTML} from 'linkedom';import {TypographyEngine,ENGINE_CSS} from '../src/engine.ts';import {builtin} from '../src/model.ts';
+test('only owned editor state is added; native and disable restore pre-existing values',()=>{const {document}=parseHTML('<html><head></head><body><div id="one"><div id="scroll"><div id="text" style="--wh-size:99px"><div data-type="NodeParagraph" style="color:red">合成正文</div></div></div><div id="title">标题</div></div><div id="two"></div></body></html>');Object.defineProperty(document.querySelector('#scroll'),'clientHeight',{value:0});const original=globalThis.CustomEvent;globalThis.CustomEvent=document.defaultView!.CustomEvent;const proto=Object.getPrototypeOf((document.querySelector('#text') as HTMLElement).style);if(!proto.getPropertyPriority)proto.getPropertyPriority=()=>'';const body=document.querySelector('#text') as HTMLElement;const root=document.querySelector('#one') as HTMLElement;const surface={id:'one',documentId:'20261207120000-abcdefg',root,body,scroll:document.querySelector('#scroll') as HTMLElement,title:document.querySelector('#title') as HTMLElement};const before=body.innerHTML;const e=new TypographyEngine(document as unknown as Document);e.apply(surface,builtin('book'));assert.equal(body.dataset.whActive,'one');assert.equal(body.style.getPropertyValue('--wh-size'),'18px');assert.equal(body.innerHTML,before);assert(!document.querySelector('#two')?.getAttribute('data-wh-active'));e.apply(surface,builtin('native'));assert(!body.hasAttribute('data-wh-active'));assert.equal(body.style.getPropertyValue('--wh-size'),'99px');assert.equal(body.innerHTML,before);e.apply(surface,builtin('official'));e.destroy();assert.equal(body.style.getPropertyValue('--wh-size'),'99px');assert.equal(document.querySelectorAll('style[data-wenheng]').length,0);assert(!surface.title.hasAttribute('data-wh-title'));globalThis.CustomEvent=original;});
+test('CSS has no global toolbar or padding override and excludes embedded database editors',()=>{assert(!/padding\s*:|!important/.test(ENGINE_CSS));assert(ENGINE_CSS.includes('.protyle-lite-fragment'));assert(ENGINE_CSS.includes('NodeAttributeView'));assert(!ENGINE_CSS.includes('body {'));});
+
+test('unchanged style and dynamic children do not schedule scroll restoration; native navigation cancels queued frames',()=>{
+ const {document}=parseHTML('<html><head></head><body><div id="root"><div id="scroll"><div id="body"><div data-node-id="20261208090000-aaaaaaa" data-type="NodeParagraph">真实正文定位样件</div></div><div id="title">标题</div></div></div></body></html>');
+ const previous={CustomEvent:globalThis.CustomEvent,NodeFilter:globalThis.NodeFilter,MutationObserver:globalThis.MutationObserver};globalThis.CustomEvent=document.defaultView!.CustomEvent;globalThis.NodeFilter={SHOW_TEXT:4} as typeof NodeFilter;
+ const root=document.querySelector('#root') as HTMLElement,scroll=document.querySelector('#scroll') as HTMLElement,body=document.querySelector('#body') as HTMLElement,title=document.querySelector('#title') as HTMLElement;
+ const proto=Object.getPrototypeOf(body.style);if(!proto.getPropertyPriority)proto.getPropertyPriority=()=>'';
+ Object.defineProperty(scroll,'clientHeight',{value:600});Object.defineProperty(scroll,'clientWidth',{value:800});const rect=()=>({top:0,left:0,right:800,bottom:600,width:800,height:600}) as DOMRect;scroll.getBoundingClientRect=rect;body.getBoundingClientRect=rect;
+ const doc=document as unknown as Document;(doc as any).caretRangeFromPoint=()=>({startContainer:body.firstElementChild!.firstChild,startOffset:2});doc.createRange=(()=>({setStart(){},setEnd(){},getBoundingClientRect:()=>({top:100})})) as any;
+ const frames=new Map<number,FrameRequestCallback>();let seq=0,scrolls=0,announcements=0;const win=document.defaultView!;win.requestAnimationFrame=(cb:FrameRequestCallback)=>{frames.set(++seq,cb);return seq};win.cancelAnimationFrame=(id:number)=>{frames.delete(id)};scroll.scrollTo=()=>{scrolls++};root.addEventListener('wenheng-layout',()=>announcements++);
+ const engine=new TypographyEngine(doc),s={id:'test',documentId:'20261208090000-aaaaaaa',root,scroll,body,title};
+ try{
+  engine.apply(s,builtin('native'));assert.equal(frames.size,0);assert(!body.hasAttribute('data-wh-active'));
+  engine.apply(s,builtin('book'));assert.equal(frames.size,1);engine.cancelPending(root);assert.equal(frames.size,0);assert.equal(scrolls,0);
+  const old=announcements;body.appendChild(document.createElement('div'));const same=builtin('book');same.name='同参数新名称';same.edited=true;engine.apply(s,same);assert.equal(frames.size,0);assert.equal(announcements,old);
+  engine.apply(s,builtin('academic'));assert.equal(frames.size,1);engine.cancelPending();assert.equal(frames.size,0);assert.equal(scrolls,0);
+  globalThis.MutationObserver=class {observe(){}disconnect(){}} as any;
+  const block=body.firstElementChild!;engine.preserve(s,()=>block.setAttribute('data-resize-top','12'),true);engine.cancelPending(root);assert(!block.hasAttribute('data-resize-top'),'navigation invalidates only the layout anchor created by our operation');
+  block.setAttribute('data-resize-top','5');engine.preserve(s,()=>{},true);engine.cancelPending(root);assert.equal(block.getAttribute('data-resize-top'),'5','pre-existing native layout marker remains native-owned');
+  engine.preserve(s,()=>block.setAttribute('data-resize-top','6'),true);block.setAttribute('data-resize-top','7');engine.cancelPending(root);assert.equal(block.getAttribute('data-resize-top'),'7','newer native marker value is not cleared');
+  block.removeAttribute('data-resize-top');let completion!:(records:any[])=>void;
+  globalThis.MutationObserver=class {constructor(cb:(records:any[])=>void){completion=cb}observe(){}disconnect(){}} as any;
+  engine.preserve(s,()=>block.setAttribute('data-resize-top','20'),true);
+  block.removeAttribute('data-resize-top');completion([{oldValue:'20',target:block}]);
+  // Closing the dock arrives before the previous open completion has run.
+  engine.preserve(s,()=>block.setAttribute('data-resize-top','21'),true);
+  for(let i=0;i<2;i++){const batch=[...frames];frames.clear();for(const [,cb]of batch)cb(0)}
+  engine.cancelPending(root);assert(!block.hasAttribute('data-resize-top'),'old open completion must not orphan the newer close anchor');
+  block.setAttribute('data-resize-top','30');engine.navigateTo(s);assert(!block.hasAttribute('data-resize-top'),'explicit jump invalidates the controlled target pre-navigation anchor');
+  engine.apply(s,builtin('native'));engine.cancelPending(root);block.setAttribute('data-resize-top','31');engine.navigateTo(s);assert.equal(block.getAttribute('data-resize-top'),'31','pure native host anchors stay untouched');
+ }finally{engine.destroy();globalThis.CustomEvent=previous.CustomEvent;globalThis.NodeFilter=previous.NodeFilter;globalThis.MutationObserver=previous.MutationObserver;}
+});
